@@ -621,6 +621,11 @@
       "permanent": true
     },
     {
+      "source": "/learn/protocol/bgt-bribes",
+      "destination": "/general/proof-of-liquidity/incentives",
+      "permanent": true
+    },
+    {
       "source": "/learn/pol/vaults",
       "destination": "/general/proof-of-liquidity/reward-vaults",
       "permanent": true
@@ -642,6 +647,11 @@
     },
     {
       "source": "/learn/pol/tokens/bgt",
+      "destination": "/general/tokens/bgt",
+      "permanent": true
+    },
+    {
+      "source": "/learn/protocol/bgt-token",
       "destination": "/general/tokens/bgt",
       "permanent": true
     },
@@ -937,6 +947,11 @@
     },
     {
       "source": "/developers/contracts/reward-vault",
+      "destination": "/build/getting-started/deployed-contracts",
+      "permanent": true
+    },
+    {
+      "source": "/developers/contracts/rewards-vault",
       "destination": "/build/getting-started/deployed-contracts",
       "permanent": true
     },
