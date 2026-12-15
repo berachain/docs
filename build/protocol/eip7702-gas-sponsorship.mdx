@@ -35,7 +35,7 @@ On the other hand, EIP-4337 takes things further with a full account abstraction
 
 EIP-7702 is a newer option that offers more simplicity holistically. It lets an EOA act like a smart account. That means you get gas sponsorship and smart account behavior without needing complex infrastructure such as bundlers and more. The standard is protocol-native, easy to integrate, and flexible enough to cover most real-world use cases without the overhead of EIP-4337.
 
-In comparison to the other two, EIP-7702 gives the designer and user the benefits of account abstraction; ie. smart logic, delegated signing, sponsor support, without reinventing the transaction process. It offers the benefits of EIP-4337 without custom mempools, complex validation flows, etc., whilst also offering simplicity like pre-signed transactions. In essence, it really is just a EVM-native, standardized method to delegate behavior in a transaction. It's an exciting design space that will open up with Pectra on the EVM, and Bectra on Bepolia.
+In comparison to the other two, EIP-7702 gives the designer and user the benefits of account abstraction; ie. smart logic, delegated signing, sponsor support, without reinventing the transaction process. It offers the benefits of EIP-4337 without custom mempools, complex validation flows, etc., while also offering simplicity like pre-signed transactions. In essence, it really is just an EVM-native, standardized method to delegate behavior in a transaction. It's an exciting design space that will open up with Pectra on the EVM, and Bectra on Bepolia.
 
 ## Gas Sponsorship Flow Diagram with EIP-7702
 
@@ -87,7 +87,7 @@ anvil --hardfork prague --chain-id 80069 --port 8545
 
 ## Step 2 - Deploy the `SimpleDelegate.sol` Contract
 
-Deploy the `SimpleDelegate.sol` contract and populate `.env` with contract address. This contract logic will be what is assigned to the `EOA` to leverage EIP-7702. The below bash code will automatically update the `.env` with the new `SimpleDelegate.sol` `CONTRACT_ADRESS`.
+Deploy the `SimpleDelegate.sol` contract and populate `.env` with contract address. This contract logic will be what is assigned to the `EOA` to leverage EIP-7702. The below bash code will automatically update the `.env` with the new `SimpleDelegate.sol` `CONTRACT_ADDRESS`.
 
 ```bash
 source .env && forge script script/Implementation.s.sol:SimpleDelegateScript \
@@ -301,7 +301,7 @@ That's it! Congrats you've walked through a high level example of gas sponsorshi
 
 # Part 2 - Using Foundry Solidity Scripts and Implementing EOA Signer Checks
 
-The guide so far walked through the high level transaction flow when working with EIP-7702 to leverage gas sponsorship for an EOA. In this second part of the guide, we will cover the usage of Foundry Solidity Scripts and changes within the authorized implementation logic, `SimpleDelegatePart2.sol`. The below steps walk through each core lesson, and the commands to run the entire guide is in [step #5](#step-5-understanding-and-running-the-solidity-script).
+The guide so far walked through the high level transaction flow when working with EIP-7702 to leverage gas sponsorship for an EOA. In this second part of the guide, we will cover the usage of Foundry Solidity Scripts and changes within the authorized implementation logic, `SimpleDelegatePart2.sol`. The below steps walk through each core lesson, and the commands to run the entire guide are in [step #5](#step-5-understanding-and-running-the-solidity-script).
 
 The files used include:
 
@@ -318,7 +318,7 @@ It is important to check that the authorized transaction is originally signed by
 
 The SimpleDelegatePart2.s.sol script is very different from the script used in part 1. Instead of using `cast` calls to deploy and interact with the contract and accounts, the solidity script carries out all the steps within the code.
 
-> `vm.signDelegation` and `vm.attachDelegation` are cheatcodes from Foundry that allow EOAs and Sponsors to carry out EIP-7702 transactions when broadcast to networks. Please note that within simulations, such as with `forge test` or where solidity scripts are ran but not broadcast, Foundry is still working to support EIP-7702 transactions in full. For this tutorial, we will simply test against a local anvil forked network or the network directly.
+> `vm.signDelegation` and `vm.attachDelegation` are cheatcodes from Foundry that allow EOAs and Sponsors to carry out EIP-7702 transactions when broadcast to networks. Please note that within simulations, such as with `forge test` or where solidity scripts are run but not broadcast, Foundry is still working to support EIP-7702 transactions in full. For this tutorial, we will simply test against a local anvil forked network or the network directly.
 
 The main gotcha with the script code and the changed implementation code is that the implementation code checks if the recovered address, and thus the signer, is the EOA itself. Only then will it pass and allow the transaction to carry out.
 
@@ -341,7 +341,7 @@ Replay attacks can be prevented with EIP-7702 transactions by having proper chec
 
 Expanding on part 1, where the high level transaction flow was shown for Gas Sponsorship with EIP-7702, we now use the persistent storage of the EOA to our advantage and keep track of the arbitrary nonces used from the "service" preparing transactions signed by the EOA.
 
-Recall that the EOA nonce is not the same as the nonce used in these checks. The nonce used in these checks correspond to the arbitrary nonce that the offchain service uses to prepare transactions signed by the EOA ultimately. One reason for these arbitrary nonces is to prevent replay attacks by marking the nonce as used within a mapping in the implementation logic itself.
+Recall that the EOA nonce is not the same as the nonce used in these checks. The nonce used in these checks corresponds to the arbitrary nonce that the offchain service uses to prepare transactions signed by the EOA ultimately. One reason for these arbitrary nonces is to prevent replay attacks by marking the nonce as used within a mapping in the implementation logic itself.
 
 > A key lesson here is that the storage of the EOA persists when it comes to using authorized implementation logic via EIP-7702. It can be transient as well.
 
@@ -373,9 +373,9 @@ The changes made with respect to nonce management include:
 
 ## Step 3 - Crosschain Replay Attack Prevention via ChainID Management
 
-Crosschain replay attacks occur when an authorized, signed, transaction is replayed on a separate network then from where it originated. This exposes risks to funds on different networks, and more.
+Crosschain replay attacks occur when an authorized, signed, transaction is replayed on a separate network than from where it originated. This exposes risks to funds on different networks, and more.
 
-ChainIDs are used in the implementation logic as a way to prevent these crosschain attacks. Combined with the nonce mapping mentioned before, chainIDs can be used to ensure the transaction can only occur once on the specified network, and no where else.
+ChainIDs are used in the implementation logic as a way to prevent these crosschain attacks. Combined with the nonce mapping mentioned before, chainIDs can be used to ensure the transaction can only occur once on the specified network, and nowhere else.
 
 ```solidity
 ...
@@ -531,7 +531,7 @@ There are a few key things this script shows:
 - Storage writes like `nonceUsed[nonce] = true` persist at the EOA
 - Including `block.chainid` in the digest ensures signatures only work on the intended chain
 
-All of these are things are highly recommended to get right in a production deployment of EIP-7702 sponsorship flows.
+All of these things are highly recommended to get right in a production deployment of EIP-7702 sponsorship flows.
 
 ### Step 6 - Assessing the New Final Results
 
@@ -614,7 +614,7 @@ Script ran successfully.
 Error: Simulated execution failed.
 ```
 
-The below snippit from the output shows chat the EOA successfully burns a small amount of $tBERA, thus showcasing the authorized transaction with an inner call broadcast by the SPONSOR.
+The below snippet from the output shows that the EOA successfully burns a small amount of $tBERA, thus showcasing the authorized transaction with an inner call broadcast by the SPONSOR.
 
 ```bash
 ├─ [36698] 0x63E6ab65010C695805a3049546EF71e4A242EB6C::burnNative{value: 10000000000000000}()
