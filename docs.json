@@ -611,6 +611,16 @@
       "permanent": true
     },
     {
+      "source": "/learn/pol/block-rewards",
+      "destination": "/general/proof-of-liquidity/block-rewards",
+      "permanent": true
+    },
+    {
+      "source": "/general/tokens/block-rewards",
+      "destination": "/general/proof-of-liquidity/block-rewards",
+      "permanent": true
+    },
+    {
       "source": "/learn/pol/rewardvaults",
       "destination": "/general/proof-of-liquidity/reward-vaults",
       "permanent": true
@@ -637,6 +647,16 @@
     },
     {
       "source": "/general/tokens/tokenomics",
+      "destination": "/general/tokens/bera#tokenomics",
+      "permanent": true
+    },
+    {
+      "source": "/learn/tokenomics",
+      "destination": "/general/tokens/bera#tokenomics",
+      "permanent": true
+    },
+    {
+      "source": "/general/tokenomics",
       "destination": "/general/tokens/bera#tokenomics",
       "permanent": true
     },
