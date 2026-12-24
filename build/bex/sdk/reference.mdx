@@ -3,6 +3,14 @@ title: "SDK API Reference"
 description: "BEX SDK API reference documentation."
 ---
 
+<Warning>
+  The public BEX API (`https://api.berachain.com/`) was shut down in December 2026. The examples on
+  this page used it through `BalancerApi` to fetch pool data and swap paths, so they no longer work
+  as written. The BEX contracts are not affected: read pool data from the BEX Vault with
+  [`getPoolTokens`](/build/bex/concepts/pool-interfacing), and query swaps on-chain with the Vault's
+  [`queryBatchSwap`](/build/bex/concepts/batch-swap).
+</Warning>
+
 The SDK API Reference is a comprehensive guide to the Berancer SDK's API. It includes all the functions and classes available in the SDK, as well as their parameters and return values.
 
 ## API initialization
@@ -15,10 +23,10 @@ The `BalancerApi` class provides helper functions for interacting with the Beran
 const balancerApi = new BalancerApi(apiUrl: string, chainId: ChainId);
 ```
 
-| Name    | Type   | Description                | Mainnet Value                |
-| ------- | ------ | -------------------------- | ---------------------------- |
-| apiUrl  | string | Url of API                 | `https://api.berachain.com/` |
-| chainId | number | Chain that will be queried | `80094`                      |
+| Name    | Type   | Description                | Mainnet Value               |
+| ------- | ------ | -------------------------- | --------------------------- |
+| apiUrl  | string | Url of API                 | None (public API shut down) |
+| chainId | number | Chain that will be queried | `80094`                     |
 
 ### Properties
 

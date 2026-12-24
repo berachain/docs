@@ -3,6 +3,14 @@ title: "Add Liquidity Guide"
 description: "Add liquidity to BEX pools with the SDK."
 ---
 
+<Warning>
+  The public BEX API (`https://api.berachain.com/`) was shut down in December 2026. The examples on
+  this page used it through `BalancerApi` to fetch pool data and swap paths, so they no longer work
+  as written. The BEX contracts are not affected: read pool data from the BEX Vault with
+  [`getPoolTokens`](/build/bex/concepts/pool-interfacing), and query swaps on-chain with the Vault's
+  [`queryBatchSwap`](/build/bex/concepts/batch-swap).
+</Warning>
+
 Using the [BEX SDK](https://github.com/berachain/berancer-sdk), you can add liquidity using two primary methods (see [AddLiquidityKind](https://github.com/berachain/berancer-sdk/blob/main/src/entities/addLiquidity/types.ts#L12)):
 
 1. _Unbalanced_ - add liquidity with arbitrary amounts of each token

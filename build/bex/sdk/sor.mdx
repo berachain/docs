@@ -3,6 +3,14 @@ title: "Smart Order Router (SOR) Guide"
 description: "Find optimal swap routes with the BEX SDK SOR."
 ---
 
+<Warning>
+  The public BEX API (`https://api.berachain.com/`) was shut down in December 2026. The examples on
+  this page used it through `BalancerApi` to fetch pool data and swap paths, so they no longer work
+  as written. The BEX contracts are not affected: read pool data from the BEX Vault with
+  [`getPoolTokens`](/build/bex/concepts/pool-interfacing), and query swaps on-chain with the Vault's
+  [`queryBatchSwap`](/build/bex/concepts/batch-swap).
+</Warning>
+
 The [Berancer SDK](https://github.com/berachain/berancer-sdk) includes a Smart Order Router (SOR) that finds optimal paths for token swaps. This guide demonstrates how to:
 
 1. Use the SOR to find the best swap routes
