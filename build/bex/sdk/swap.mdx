@@ -3,6 +3,14 @@ title: "Swap Guide"
 description: "Swap tokens with the BEX SDK."
 ---
 
+<Warning>
+  The public BEX API (`https://api.berachain.com/`) was shut down in December 2026. The examples on
+  this page used it through `BalancerApi` to fetch pool data and swap paths, so they no longer work
+  as written. The BEX contracts are not affected: read pool data from the BEX Vault with
+  [`getPoolTokens`](/build/bex/concepts/pool-interfacing), and query swaps on-chain with the Vault's
+  [`queryBatchSwap`](/build/bex/concepts/batch-swap).
+</Warning>
+
 Using the [Berancer SDK](https://github.com/berachain/berancer-sdk), you can execute swaps using the Smart Order Router (SOR) to find optimal swap paths. The SDK supports two types of swaps (see [SwapKind](https://github.com/berachain/berancer-sdk/blob/main/src/entities/swap/types.ts)):
 
 1. _GivenIn_ - specify the exact input amount (you know how much you want to send)
